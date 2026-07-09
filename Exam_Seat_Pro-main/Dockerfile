@@ -10,6 +10,9 @@ RUN mvn dependency:go-offline -B
 COPY backend/src ./src
 RUN mvn package -DskipTests -B
 
+COPY backend/pom.xml ./pom.xml
+COPY backend/src ./src
+
 # ── Stage 2: Run the JAR ───────────────────────────────────────────────────────
 FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
