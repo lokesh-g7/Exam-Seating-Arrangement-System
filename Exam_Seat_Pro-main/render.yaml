@@ -1,0 +1,23 @@
+services:
+  # ── Spring Boot Backend ────────────────────────────────────────────────────
+  - type: web
+    name: examseat-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: false
+        value: admin123
+      - key: JWT_SECRET
+        generateValue: true          # Render generates a secure random value
+      - key: DB_USERNAME
+        value: sa
+      - key: DB_PASSWORD
+        value: ""
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+    healthCheckPath: /api/auth/validate
